@@ -559,6 +559,8 @@
   if (contactForm) {
     const fields = $$('.form__input, .form__textarea', contactForm);
     const status = $('#form-status');
+    const submitButton = contactForm.querySelector('.contact__submit');
+    const submitButtonHTML = submitButton ? submitButton.innerHTML : '';
 
     const validationMessages = {
       nombre: 'Ingresa tu nombre completo.',
@@ -637,18 +639,46 @@
       const nameField = contactForm.elements.namedItem('nombre');
       const name = nameField ? nameField.value.trim() : '';
 
-      if (status) {
-        status.textContent = `✓ ¡Gracias${name ? `, ${name}` : ''}! Tu mensaje fue enviado correctamente. Te contactaremos a la brevedad.`;
+      /* Estado de envío */
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.innerHTML = 'Enviando… <i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i>';
       }
+      if (status) status.textContent = '';
 
-      contactForm.reset();
+      const formData = new FormData(contactForm);
 
-      fields.forEach((field) => {
-        field.removeAttribute('aria-invalid');
-
-        const errorElement = getErrorElement(field);
-        if (errorElement) errorElement.textContent = '';
-      });
+      fetch('/', {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      })
+        .then((response) => {
+          if (response.ok) {
+            if (status) {
+              status.textContent = `✓ ¡Gracias${name ? `, ${name}` : ''}! Tu mensaje fue enviado correctamente. Te contactaremos a la brevedad.`;
+            }
+            contactForm.reset();
+            fields.forEach((field) => {
+              field.removeAttribute('aria-invalid');
+              const errorElement = getErrorElement(field);
+              if (errorElement) errorElement.textContent = '';
+            });
+          } else {
+            throw new Error('Error al enviar el mensaje');
+          }
+        })
+        .catch(() => {
+          if (status) {
+            status.textContent = '✗ Hubo un error al enviar tu mensaje. Inténtalo de nuevo o escríbenos por WhatsApp.';
+          }
+        })
+        .finally(() => {
+          if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.innerHTML = submitButtonHTML;
+          }
+        });
     });
   }
 
