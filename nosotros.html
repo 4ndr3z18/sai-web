@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1b5e20">
+  <meta name="description" content="Identidad corporativa de SAI SpA: misión, visión y valores de Soluciones Ambientales Integrales.">
+  <meta name="author" content="Soluciones Ambientales Integrales SpA">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:site_name" content="SAI SpA">
+  <meta property="og:title" content="Nosotros | SAI SpA">
+  <meta property="og:description" content="Conoce nuestra misión, visión y valores. Principios que guían nuestro trabajo y nuestro compromiso con un futuro más sostenible.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+
+  <title>Nosotros | SAI SpA</title>
+
+  <!-- Favicon vectorial -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b5e20'/%3E%3Cpath d='M47 15c-16 2-26 11-26 24 0 4 2 7 2 7s3-1 6-2c12-4 18-14 18-24 0-2 0-5 0-5Z' fill='%23ffffff'/%3E%3Cpath d='M17 50c4-9 10-15 21-20' stroke='%234caf50' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+
+  <!-- Tipografía Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
+
+  <!-- Iconografía Font Awesome -->
+  <script src="https://kit.fontawesome.com/25fac9a08f.js" crossorigin="anonymous"></script>
+
+  <!-- Hoja de estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <!-- ============================================================
+       HEADER · Logo, navegación principal y menú móvil
+  ============================================================ -->
+  <header class="header" id="header">
+    <div class="header__container container">
+      <a class="header__logo" href="index.html" aria-label="SAI SpA, ir al inicio">
+        <img
+          class="header__logo-img"
+          src="assets/img/brand/sai-logo-green.png"
+          alt="SAI SpA - Soluciones Ambientales Integrales"
+          width="800" height="343"
+          decoding="async">
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navegación principal">
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a class="nav__link" href="index.html">Inicio</a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link nav__link--active" href="nosotros.html" aria-current="page">Nosotros</a>
+          </li>
+          <li class="nav__item nav__item--dropdown">
+            <button class="nav__link nav__toggle" type="button" id="services-toggle" aria-expanded="false" aria-controls="services-menu">
+              <span>Servicios</span>
+              <i class="fa-solid fa-chevron-down nav__toggle-icon" aria-hidden="true"></i>
+            </button>
+
+            <ul class="nav__dropdown" id="services-menu">
+              <li class="nav__dropdown-item">
+                <a class="nav__dropdown-link" href="servicios.html#servicio-ambientales">
+                  <i class="fa-solid fa-angle-right nav__dropdown-icon" aria-hidden="true"></i>
+                  <span>Servicios Ambientales</span>
+                </a>
+              </li>
+              <li class="nav__dropdown-item">
+                <a class="nav__dropdown-link" href="servicios.html#servicio-sanitarios">
+                  <i class="fa-solid fa-angle-right nav__dropdown-icon" aria-hidden="true"></i>
+                  <span>Servicios Sanitarios</span>
+                </a>
+              </li>
+              <li class="nav__dropdown-item">
+                <a class="nav__dropdown-link" href="servicios.html#servicio-seguridad-laboral">
+                  <i class="fa-solid fa-angle-right nav__dropdown-icon" aria-hidden="true"></i>
+                  <span>Implementación de Seguridad Laboral</span>
+                </a>
+              </li>
+              <li class="nav__dropdown-item">
+                <a class="nav__dropdown-link" href="servicios.html#servicio-permisos-municipales">
+                  <i class="fa-solid fa-angle-right nav__dropdown-icon" aria-hidden="true"></i>
+                  <span>Permisos Municipales y Patentes Comerciales</span>
+                </a>
+              </li>
+              <li class="nav__dropdown-item">
+                <a class="nav__dropdown-link" href="servicios.html#servicio-economia-circular">
+                  <i class="fa-solid fa-angle-right nav__dropdown-icon" aria-hidden="true"></i>
+                  <span>Economía Circular y Sostenibilidad</span>
+                </a>
+              </li>
+              <li class="nav__dropdown-item">
+                <a class="nav__dropdown-link" href="servicios.html#servicio-capacitaciones">
+                  <i class="fa-solid fa-angle-right nav__dropdown-icon" aria-hidden="true"></i>
+                  <span>Capacitaciones y Otros Servicios</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="contacto.html">Contacto</a>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="header__burger" type="button" id="burger" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="nav">
+        <i class="fa-solid fa-bars header__burger-icon" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+  <div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
+
+  <main id="contenido">
+    <!-- ============================================================
+         IDENTIDAD · Misión, visión y valores (completa)
+    ============================================================ -->
+    <section class="identity section" id="identidad">
+      <div class="container">
+        <header class="section__header">
+          <p class="section__eyebrow">Quiénes somos</p>
+          <h2 class="section__title">Identidad Corporativa</h2>
+          <p class="section__lead">Los principios que guían nuestro trabajo y nuestro compromiso con un futuro más sostenible.</p>
+        </header>
+
+        <div class="identity__grid">
+          <article class="identity__card">
+            <span class="identity__icon" aria-hidden="true">
+              <i class="fa-solid fa-bullseye"></i>
+            </span>
+            <h3 class="identity__title">Nuestra Misión</h3>
+            <p class="identity__text">"Construir un futuro sostenible a través de soluciones ambientales innovadoras y de alta calidad, protegiendo el medio ambiente mientras promovemos el bienestar y el desarrollo económico. Nos comprometemos a actuar de manera ética y con responsabilidad social y medioambiental, cumpliendo siempre con la normativa vigente. Además, fomentamos un entorno de trabajo seguro y productivo, caracterizado por la equidad, el trabajo en equipo, la comunicación abierta, la responsabilidad personal y las oportunidades de crecimiento y desarrollo para nuestros colaboradores."</p>
+          </article>
+
+          <article class="identity__card">
+            <span class="identity__icon" aria-hidden="true">
+              <i class="fa-solid fa-eye"></i>
+            </span>
+            <h3 class="identity__title">Nuestra Visión</h3>
+            <p class="identity__text">"Ser una empresa consolidada en el rubro ambiental, reconocida por ofrecer un servicio de calidad, responsable y cercano, con soluciones innovadoras y capacidad de adaptación para cada cliente, superando siempre las expectativas con excelencia y sostenibilidad."</p>
+          </article>
+
+          <article class="identity__card identity__card--values">
+            <span class="identity__icon" aria-hidden="true">
+              <i class="fa-solid fa-handshake-angle"></i>
+            </span>
+            <h3 class="identity__title">Nuestros Valores</h3>
+
+            <ul class="values">
+              <li class="values__item">
+                <span class="values__icon" aria-hidden="true">
+                  <i class="fa-solid fa-seedling"></i>
+                </span>
+                <p class="values__text"><strong>Compromiso:</strong> Priorizar la protección del medio ambiente y adoptar prácticas sostenibles en todas nuestras operaciones.</p>
+              </li>
+              <li class="values__item">
+                <span class="values__icon" aria-hidden="true">
+                  <i class="fa-solid fa-lightbulb"></i>
+                </span>
+                <p class="values__text"><strong>Innovación:</strong> Fomentamos la creatividad y el desarrollo de soluciones ambientales avanzadas y efectivas.</p>
+              </li>
+              <li class="values__item">
+                <span class="values__icon" aria-hidden="true">
+                  <i class="fa-solid fa-scale-balanced"></i>
+                </span>
+                <p class="values__text"><strong>Responsabilidad:</strong> Actuar con ética y transparencia, cumpliendo la normativa vigente siguiendo los debidos procesos, impulsando así la responsabilidad social empresarial.</p>
+              </li>
+              <li class="values__item">
+                <span class="values__icon" aria-hidden="true">
+                  <i class="fa-solid fa-people-group"></i>
+                </span>
+                <p class="values__text"><strong>Trabajo en equipo:</strong> Promover la colaboración, la comunicación abierta y el respeto mutuo para alcanzar objetivos comunes y potenciar el crecimiento de nuestros colaboradores.</p>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FOOTER · Identidad, sobre nosotros y redes sociales
+  ============================================================ -->
+  <footer class="footer" id="pie">
+    <div class="footer__main">
+      <div class="container footer__grid">
+        <div class="footer__brand">
+          <a class="footer__logo" href="index.html" aria-label="SAI SpA, ir al inicio">
+            <img
+              class="footer__logo-img"
+              src="assets/img/brand/sai-logo-white.png"
+              alt="SAI SpA - Soluciones Ambientales Integrales"
+              width="800" height="343"
+              loading="lazy" decoding="async">
+          </a>
+          <p class="footer__tagline">Asesoría y gestión ambiental y sanitaria para la industria y las PYMEs.</p>
+        </div>
+
+        <div class="footer__about">
+          <h2 class="footer__title">Sobre nosotros</h2>
+          <p class="footer__text">"Somos Soluciones Ambientales Integrales SpA o SAI SpA, una empresa chilena dedicada a la asesoría y gestión ambiental y sanitaria para la industria y PYMEs. Ofrecemos soluciones integrales y garantizamos el cumplimiento normativo, destacándonos por nuestra excelencia, innovación y sostenibilidad."</p>
+        </div>
+
+        <div class="footer__social-block">
+          <h2 class="footer__title">Síguenos</h2>
+          <ul class="footer__social">
+            <li class="footer__social-item">
+              <a class="footer__social-link" href="https://www.instagram.com/solucionesambientalesi" target="_blank" rel="noopener noreferrer" aria-label="Instagram de SAI SpA">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li class="footer__social-item">
+              <a class="footer__social-link" href="https://www.linkedin.com/company/soluciones-ambientales-integrales-spa/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de SAI SpA">
+                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li class="footer__social-item">
+              <a class="footer__social-link" href="#" data-social-placeholder aria-label="Facebook de SAI SpA (próximamente)">
+                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li class="footer__social-item">
+              <a class="footer__social-link" href="https://wa.me/968466821" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de SAI SpA">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2024 <strong>SAI SpA</strong> - Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Botón para volver arriba -->
+  <button class="back-to-top" type="button" id="back-to-top" aria-label="Volver al inicio de la página">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
