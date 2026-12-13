@@ -834,6 +834,7 @@ article[id] {
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-6);
+  min-height: 24rem;
   overflow: hidden;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
