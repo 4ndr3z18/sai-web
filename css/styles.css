@@ -125,6 +125,23 @@ blockquote {
   margin: 0;
 }
 
+p {
+  text-align: justify;
+}
+
+.section__lead,
+.contact__lead,
+.identity__text,
+.service-card__text,
+.wildlife__place,
+.footer__text,
+.footer__tagline,
+.privacy-modal__text,
+.values__text,
+.contact__bullet span {
+  text-align: justify;
+}
+
 ul,
 ol {
   margin: 0;
