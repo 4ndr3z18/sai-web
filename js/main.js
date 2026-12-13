@@ -56,52 +56,6 @@
   }
 
   /* ------------------------------------------------------------------------
-     Navegación: dropdown de servicios
-   ------------------------------------------------------------------------ */
-  const dropdownItem = $('.nav__item--dropdown');
-  const dropdownToggle = $('#services-toggle');
-
-  function closeDropdown() {
-    if (!dropdownItem || !dropdownToggle) return;
-
-    dropdownItem.classList.remove('nav__item--open');
-    dropdownToggle.setAttribute('aria-expanded', 'false');
-  }
-
-  function toggleDropdown() {
-    if (!dropdownItem || !dropdownToggle) return;
-
-    const isOpen = dropdownItem.classList.toggle('nav__item--open');
-    dropdownToggle.setAttribute('aria-expanded', String(isOpen));
-  }
-
-  if (dropdownToggle && dropdownItem) {
-    dropdownToggle.addEventListener('click', (event) => {
-      event.stopPropagation();
-      toggleDropdown();
-    });
-
-    /* Cierra el dropdown al tabular fuera de él (escritorio). */
-    dropdownItem.addEventListener('focusout', (event) => {
-      if (!dropdownItem.contains(event.relatedTarget)) {
-        closeDropdown();
-      }
-    });
-
-    $$('.nav__dropdown-link', dropdownItem).forEach((link) => {
-      link.addEventListener('click', () => {
-        closeDropdown();
-        setActiveNav(dropdownToggle);
-        if (!desktopQuery.matches) closeNav();
-      });
-    });
-
-    document.addEventListener('click', (event) => {
-      if (!dropdownItem.contains(event.target)) closeDropdown();
-    });
-  }
-
-  /* ------------------------------------------------------------------------
      Navegación: panel móvil
    ------------------------------------------------------------------------ */
   const nav = $('#nav');
@@ -161,8 +115,6 @@
     if (main) main.inert = false;
     if (footer) footer.inert = false;
 
-    closeDropdown();
-
     if (wasOpen && returnFocus && !desktopQuery.matches) {
       burger.focus({ preventScroll: true });
     }
@@ -204,16 +156,7 @@
     if (event.key !== 'Escape') return;
 
     if (isNavOpen()) {
-      if (dropdownItem && dropdownItem.classList.contains('nav__item--open')) {
-        closeDropdown();
-
-        if (dropdownToggle) dropdownToggle.focus({ preventScroll: true });
-        return;
-      }
-
       closeNav({ returnFocus: true });
-    } else {
-      closeDropdown();
     }
   });
 
@@ -223,9 +166,7 @@
   const navAnchors = nav ? $$('.nav__link[href]', nav) : [];
 
   function setActiveNav(activeElement) {
-    const candidates = dropdownToggle
-      ? [...navAnchors, dropdownToggle]
-      : navAnchors;
+    const candidates = navAnchors;
 
     candidates.forEach((element) => {
       const isActive = element === activeElement;
