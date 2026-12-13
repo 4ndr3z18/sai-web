@@ -1,13 +1,13 @@
 /* ==========================================================================
    SAI SpA — JavaScript principal (Vanilla ES6+)
-   Módulos: navegación, slider, lightbox, formulario y utilidades de scroll
+   Módulos: navegación, slider, lightbox, formulario, modales y utilidades de scroll
    ========================================================================== */
 (() => {
   'use strict';
 
   /* ------------------------------------------------------------------------
      Utilidades
-  ------------------------------------------------------------------------ */
+   ------------------------------------------------------------------------ */
   const $ = (selector, context = document) => context.querySelector(selector);
   const $$ = (selector, context = document) => Array.from(context.querySelectorAll(selector));
 
@@ -21,7 +21,7 @@
 
   /* ------------------------------------------------------------------------
      Header con sombra al hacer scroll + botón "volver arriba"
-  ------------------------------------------------------------------------ */
+   ------------------------------------------------------------------------ */
   let scrollFrame = null;
 
   const updateScrollUI = () => {
@@ -57,7 +57,7 @@
 
   /* ------------------------------------------------------------------------
      Navegación: dropdown de servicios
-  ------------------------------------------------------------------------ */
+   ------------------------------------------------------------------------ */
   const dropdownItem = $('.nav__item--dropdown');
   const dropdownToggle = $('#services-toggle');
 
@@ -103,7 +103,7 @@
 
   /* ------------------------------------------------------------------------
      Navegación: panel móvil
-  ------------------------------------------------------------------------ */
+   ------------------------------------------------------------------------ */
   const nav = $('#nav');
   const burger = $('#burger');
   const burgerIcon = burger ? $('.header__burger-icon', burger) : null;
@@ -219,7 +219,7 @@
 
   /* ------------------------------------------------------------------------
      Estado activo de la navegación
-  ------------------------------------------------------------------------ */
+   ------------------------------------------------------------------------ */
   const navAnchors = nav ? $$('.nav__link[href]', nav) : [];
 
   function setActiveNav(activeElement) {
@@ -258,7 +258,7 @@
 
   /* ------------------------------------------------------------------------
      Slider principal
-  ------------------------------------------------------------------------ */
+   ------------------------------------------------------------------------ */
   const slider = $('[data-slider]');
 
   if (slider) {
@@ -432,7 +432,7 @@
 
   /* ------------------------------------------------------------------------
      Lightbox de la galería de fauna
-  ------------------------------------------------------------------------ */
+   ------------------------------------------------------------------------ */
   const lightbox = $('#lightbox');
   const lightboxImage = $('#lightbox-image');
   const lightboxCaption = $('#lightbox-caption');
@@ -553,7 +553,7 @@
   /* ------------------------------------------------------------------------
      Formulario de contacto
      Validación propia, mensajes accesibles y confirmación visual.
-  ------------------------------------------------------------------------ */
+   ------------------------------------------------------------------------ */
   const contactForm = $('#contact-form');
 
   if (contactForm) {
@@ -565,7 +565,8 @@
       email: 'Ingresa un correo electrónico válido.',
       telefono: 'Ingresa un teléfono válido (entre 8 y 13 dígitos).',
       asunto: 'Ingresa el asunto de tu mensaje.',
-      mensaje: 'Cuéntanos brevemente en qué podemos ayudarte (mínimo 10 caracteres).'
+      mensaje: 'Cuéntanos brevemente en qué podemos ayudarte (mínimo 10 caracteres).',
+      privacidad: 'Debe aceptar las políticas de privacidad para continuar.'
     };
 
     const validators = {
@@ -573,7 +574,8 @@
       email: (value) => /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(value.trim()),
       telefono: (value) => /^\+?\d{8,13}$/.test(value.replace(/[\s().-]/g, '')),
       asunto: (value) => value.trim().length >= 3,
-      mensaje: (value) => value.trim().length >= 10
+      mensaje: (value) => value.trim().length >= 10,
+      privacidad: () => document.querySelector('#contact-form input[name="privacidad"]')?.checked ?? false
     };
 
     const getErrorElement = (field) => document.getElementById(`${field.id}-error`);
@@ -654,8 +656,191 @@
 
   /* ------------------------------------------------------------------------
      Enlaces sociales sin destino disponible
-  ------------------------------------------------------------------------ */
+   ------------------------------------------------------------------------ */
   $$('[data-social-placeholder]').forEach((link) => {
     link.addEventListener('click', (event) => event.preventDefault());
+  });
+
+  /* ------------------------------------------------------------------------
+     Modal de detalle de servicios (servicios.html)
+   ------------------------------------------------------------------------ */
+  const serviceModal = $('#service-modal');
+  const serviceModalTitle = $('#modal-service-title');
+  const serviceModalList = $('#modal-service-list');
+  const serviceModalClose = $('.service-modal__close');
+  const serviceCards = $$('.service-card--clickable');
+
+  const serviceDetails = {
+    ambientales: {
+      title: 'Servicios Ambientales',
+      items: [
+        'Consultas de pertinencia ambiental',
+        'Declaración de Impacto Ambiental (DIA)',
+        'Evaluación de Impacto Ambiental completa',
+        'Gestión RETC (Registro de Emisiones y Transferencia de Contaminantes)',
+        'Gestión REP (Responsabilidad Extendida del Productor)',
+        'Medición y control de emisiones atmosféricas',
+        'Auditorías ambientales de cumplimiento'
+      ]
+    },
+    sanitarios: {
+      title: 'Servicios Sanitarios',
+      items: [
+        'Calificación industrial sanitaria',
+        'Informes sanitarios para instalaciones',
+        'Gestión de bodegas de sustancias y residuos peligrosos',
+        'REAS (Registro de Empresas y Actividades Sanitarias)',
+        'Acondicionamiento de salas de rayos X',
+        'Certificación de autoclaves y esterilización'
+      ]
+    },
+    'seguridad-laboral': {
+      title: 'Implementación de Seguridad Laboral',
+      items: [
+        'Matriz MIPER (Matriz de Identificación de Peligros, Evaluación y control de Riesgos)',
+        'Capacitaciones en seguridad y salud ocupacional',
+        'Auditorías de entornos de trabajo seguros',
+        'Implementación de programas de prevención de riesgos'
+      ]
+    },
+    'permisos-municipales': {
+      title: 'Permisos Municipales y Patentes Comerciales',
+      items: [
+        'Gestión de patente comercial provisoria',
+        'Gestión de patente comercial definitiva',
+        'Recepción definitiva de obras',
+        'Acompañamiento en trámites ante la Dirección de Obras Municipales (DOM)',
+        'Certificados de conformidad municipal'
+      ]
+    },
+    'economia-circular': {
+      title: 'Economía Circular y Sostenibilidad',
+      items: [
+        'Cálculo de huella de carbono organizacional',
+        'Gestión de punto verde y reciclaje',
+        'Retiro de residuos peligrosos con gestores autorizados',
+        'Retiro de residuos no peligrosos',
+        'Planes de reducción de residuos y economía circular'
+      ]
+    },
+    capacitaciones: {
+      title: 'Capacitaciones y Otros Servicios',
+      items: [
+        'Estudios de carga de combustible',
+        'Manejo de sustancias químicas controladas',
+        'Medición de ruido y vibraciones',
+        'Informes de factibilidad de construcción',
+        'Capacitaciones ambientales a medida'
+      ]
+    }
+  };
+
+  function openServiceModal(key) {
+    const detail = serviceDetails[key];
+    if (!detail || !serviceModal || !serviceModalTitle || !serviceModalList) return;
+
+    serviceModalTitle.textContent = detail.title;
+    serviceModalList.innerHTML = detail.items.map(item => `<li>${item}</li>`).join('');
+
+    if (typeof serviceModal.showModal === 'function') {
+      serviceModal.showModal();
+    } else {
+      serviceModal.setAttribute('open', '');
+    }
+
+    document.body.style.overflow = 'hidden';
+    if (serviceModalClose) serviceModalClose.focus({ preventScroll: true });
+  }
+
+  function closeServiceModal() {
+    if (!serviceModal) return;
+
+    if (typeof serviceModal.close === 'function') {
+      serviceModal.close();
+    } else {
+      serviceModal.removeAttribute('open');
+    }
+
+    document.body.style.overflow = '';
+  }
+
+  serviceCards.forEach((card) => {
+    card.addEventListener('click', (event) => {
+      if (event.target.closest('.service-card__link')) return;
+      event.preventDefault();
+      openServiceModal(card.dataset.serviceDetail);
+    });
+  });
+
+  if (serviceModalClose) {
+    serviceModalClose.addEventListener('click', closeServiceModal);
+  }
+
+  if (serviceModal) {
+    serviceModal.addEventListener('click', (event) => {
+      if (event.target === serviceModal) closeServiceModal();
+    });
+
+    serviceModal.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeServiceModal();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Modal de políticas de privacidad (contacto.html)
+   ------------------------------------------------------------------------ */
+  const privacyModal = $('#privacy-modal');
+  const privacyClose = $('.privacy-modal__close');
+  const privacyLink = $('.privacy-link');
+
+  function openPrivacyModal() {
+    if (!privacyModal) return;
+    if (typeof privacyModal.showModal === 'function') {
+      privacyModal.showModal();
+    } else {
+      privacyModal.setAttribute('open', '');
+    }
+    document.body.style.overflow = 'hidden';
+    if (privacyClose) privacyClose.focus({ preventScroll: true });
+  }
+
+  function closePrivacyModal() {
+    if (!privacyModal) return;
+    if (typeof privacyModal.close === 'function') {
+      privacyModal.close();
+    } else {
+      privacyModal.removeAttribute('open');
+    }
+    document.body.style.overflow = '';
+  }
+
+  if (privacyLink) {
+    privacyLink.addEventListener('click', (event) => {
+      event.preventDefault();
+      openPrivacyModal();
+    });
+  }
+
+  if (privacyClose) {
+    privacyClose.addEventListener('click', closePrivacyModal);
+  }
+
+  if (privacyModal) {
+    privacyModal.addEventListener('click', (event) => {
+      if (event.target === privacyModal) closePrivacyModal();
+    });
+
+    privacyModal.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closePrivacyModal();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Cerrar modales al navegar entre páginas (limpieza de estado)
+   ------------------------------------------------------------------------ */
+  window.addEventListener('beforeunload', () => {
+    document.body.style.overflow = '';
+    if (serviceModal) serviceModal.removeAttribute('open');
+    if (privacyModal) privacyModal.removeAttribute('open');
   });
 })();

@@ -224,6 +224,15 @@
                 <textarea class="form__textarea" id="mensaje" name="mensaje" rows="5" required aria-describedby="mensaje-error"></textarea>
                 <p class="form__error" id="mensaje-error" aria-live="polite"></p>
               </div>
+
+              <div class="form__field form__field--privacy">
+                <input class="form__checkbox" type="checkbox" id="privacidad" name="privacidad" required aria-describedby="privacidad-error">
+                <label class="form__label form__label--privacy" for="privacidad">
+                  <span class="form__required" aria-hidden="true">*</span>
+                  Acepto los <strong>términos y políticas de privacidad</strong>. Sus datos serán utilizados únicamente para contactarlo en relación a su consulta. <a href="#" class="privacy-link">Leer políticas de privacidad</a>
+                </label>
+                <p class="form__error" id="privacidad-error" aria-live="polite"></p>
+              </div>
             </div>
 
             <div class="form__actions">
@@ -238,6 +247,31 @@
       </div>
     </section>
   </main>
+
+  <!-- ============================================================
+       MODAL · Políticas de privacidad
+  ============================================================ -->
+  <dialog class="privacy-modal" id="privacy-modal">
+    <div class="privacy-modal__panel">
+      <button class="privacy-modal__close" type="button" aria-label="Cerrar políticas de privacidad">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <div class="privacy-modal__content">
+        <h2 class="privacy-modal__title">Políticas de Privacidad</h2>
+        <p class="privacy-modal__text">
+          En Soluciones Ambientales Integrales SpA (SAI SpA) nos comprometemos a proteger la privacidad de sus datos personales.
+          La información que nos proporcione a través de este formulario (nombre, correo electrónico, teléfono, asunto y mensaje)
+          será utilizada únicamente con el propósito de contactarlo y responder a su consulta o solicitud de asesoría.
+        </p>
+        <ul class="privacy-modal__list">
+          <li class="privacy-modal__item">Sus datos no serán compartidos con terceros sin su consentimiento previo.</li>
+          <li class="privacy-modal__item">La información se almacena de forma segura y se conserva únicamente el tiempo necesario para atender su solicitud.</li>
+          <li class="privacy-modal__item">Puede solicitar la modificación o eliminación de sus datos en cualquier momento contactándonos directamente.</li>
+          <li class="privacy-modal__item">Al enviar el formulario, acepta que sus datos sean utilizados exclusivamente para fines de contacto comercial y atención de consultas.</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
 
   <!-- ============================================================
        FOOTER · Identidad, sobre nosotros y redes sociales

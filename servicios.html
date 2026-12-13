@@ -127,7 +127,7 @@
         </header>
 
         <div class="services__grid">
-          <article class="service-card" id="servicio-ambientales">
+          <article class="service-card service-card--clickable" data-service-detail="ambientales" id="servicio-ambientales">
             <span class="service-card__icon" aria-hidden="true">
               <i class="fa-solid fa-leaf"></i>
             </span>
@@ -139,7 +139,7 @@
             </a>
           </article>
 
-          <article class="service-card" id="servicio-sanitarios">
+          <article class="service-card service-card--clickable" data-service-detail="sanitarios" id="servicio-sanitarios">
             <span class="service-card__icon" aria-hidden="true">
               <i class="fa-solid fa-file-medical"></i>
             </span>
@@ -151,7 +151,7 @@
             </a>
           </article>
 
-          <article class="service-card" id="servicio-seguridad-laboral">
+          <article class="service-card service-card--clickable" data-service-detail="seguridad-laboral" id="servicio-seguridad-laboral">
             <span class="service-card__icon" aria-hidden="true">
               <i class="fa-solid fa-helmet-safety"></i>
             </span>
@@ -163,7 +163,7 @@
             </a>
           </article>
 
-          <article class="service-card" id="servicio-permisos-municipales">
+          <article class="service-card service-card--clickable" data-service-detail="permisos-municipales" id="servicio-permisos-municipales">
             <span class="service-card__icon" aria-hidden="true">
               <i class="fa-solid fa-building-columns"></i>
             </span>
@@ -175,7 +175,7 @@
             </a>
           </article>
 
-          <article class="service-card" id="servicio-economia-circular">
+          <article class="service-card service-card--clickable" data-service-detail="economia-circular" id="servicio-economia-circular">
             <span class="service-card__icon" aria-hidden="true">
               <i class="fa-solid fa-recycle"></i>
             </span>
@@ -187,7 +187,7 @@
             </a>
           </article>
 
-          <article class="service-card" id="servicio-capacitaciones">
+          <article class="service-card service-card--clickable" data-service-detail="capacitaciones" id="servicio-capacitaciones">
             <span class="service-card__icon" aria-hidden="true">
               <i class="fa-solid fa-graduation-cap"></i>
             </span>
@@ -201,6 +201,23 @@
         </div>
       </div>
     </section>
+
+    <!-- ============================================================
+         MODAL · Detalle de servicio (ventana flotante con fondo difuminado)
+    ============================================================ -->
+    <dialog class="service-modal" id="service-modal">
+      <div class="service-modal__overlay"></div>
+      <div class="service-modal__panel">
+        <button class="service-modal__close" type="button" aria-label="Cerrar detalle de servicio">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+        <div class="service-modal__content">
+          <h2 class="service-modal__title" id="modal-service-title">Título del servicio</h2>
+          <ul class="service-modal__list" id="modal-service-list">
+          </ul>
+        </div>
+      </div>
+    </dialog>
   </main>
 
   <!-- ============================================================
