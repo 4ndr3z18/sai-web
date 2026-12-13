@@ -1275,6 +1275,7 @@ article[id] {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 30%;
   transition: transform var(--transition-slow);
 }
 
@@ -1282,16 +1283,16 @@ article[id] {
   transform: scale(1.08);
 }
 
-/* Ajuste de enfoque individual para centrar mejor cada animal */
-.wildlife__image--cernicalo {
-  object-position: center 75%;
+/* Clases modificadoras BEM para ajustar el punto focal de cada animal */
+.wildlife__image--top {
+  object-position: center 15%;
 }
 
-.wildlife__image--tucuquere {
-  object-position: center 75%;
+.wildlife__image--lower {
+  object-position: center 65%;
 }
 
-.wildlife__image--pudu {
+.wildlife__image--center {
   object-position: center 35%;
 }
 
