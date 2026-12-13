@@ -39,7 +39,7 @@
   ============================================================ -->
   <header class="header" id="header">
     <div class="header__container container">
-      <a class="header__logo" href="index.html" aria-label="SAI SpA, ir al inicio">
+      <a class="header__logo" href="#inicio" aria-label="SAI SpA, ir al inicio">
         <img
           class="header__logo-img"
           src="assets/img/brand/sai-logo-green.png"
@@ -51,16 +51,16 @@
       <nav class="nav" id="nav" aria-label="Navegación principal">
         <ul class="nav__list">
           <li class="nav__item">
-            <a class="nav__link nav__link--active" href="index.html" aria-current="page">Inicio</a>
+            <a class="nav__link nav__link--active" href="#inicio" aria-current="page">Inicio</a>
           </li>
           <li class="nav__item">
-            <a class="nav__link" href="nosotros.html">Nosotros</a>
+            <a class="nav__link" href="#identidad">Nosotros</a>
           </li>
           <li class="nav__item">
-            <a class="nav__link" href="servicios.html">Servicios</a>
+            <a class="nav__link" href="#servicios">Servicios</a>
           </li>
           <li class="nav__item">
-            <a class="nav__link" href="contacto.html">Contacto</a>
+            <a class="nav__link" href="#contacto">Contacto</a>
           </li>
         </ul>
       </nav>
@@ -76,7 +76,7 @@
     <!-- ============================================================
          HERO · Carrusel principal de 4 diapositivas
     ============================================================ -->
-    <section class="hero" id="inicio" aria-label="Presentación de SAI SpA" data-slider>
+    <section class="hero reveal" id="inicio" aria-label="Presentación de SAI SpA" data-slider>
       <div class="hero__viewport" data-slider-viewport>
         <!-- Diapositiva 1 -->
         <article class="hero__slide hero__slide--active" data-slide aria-roledescription="diapositiva" aria-label="1 de 4">
@@ -90,7 +90,7 @@
             <p class="hero__eyebrow">SAI SPA</p>
             <h1 class="hero__title">CONOCE NUESTRA</h1>
             <p class="hero__subtitle">MISIÓN - VISIÓN - VALORES</p>
-            <a class="btn btn--hero hero__cta" href="nosotros.html">
+            <a class="btn btn--hero hero__cta" href="#identidad">
               VER MÁS
               <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
@@ -109,7 +109,7 @@
             <p class="hero__eyebrow">SAI SPA</p>
             <h2 class="hero__title">QUIÉNES SOMOS</h2>
             <p class="hero__subtitle">NUESTRO EQUIPO</p>
-            <a class="btn btn--hero hero__cta" href="nosotros.html">
+            <a class="btn btn--hero hero__cta" href="#identidad">
               VER MÁS
               <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
@@ -128,7 +128,7 @@
             <p class="hero__eyebrow">SAI SPA</p>
             <h2 class="hero__title">NUESTROS SERVICIOS</h2>
             <p class="hero__subtitle">QUÉ OFRECEMOS</p>
-            <a class="btn btn--hero hero__cta" href="servicios.html">
+            <a class="btn btn--hero hero__cta" href="#servicios">
               VER MÁS
               <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
@@ -147,7 +147,7 @@
             <p class="hero__eyebrow">SAI SPA</p>
             <h2 class="hero__title">CONTÁCTANOS</h2>
             <p class="hero__subtitle">SI NECESITAS ASESORÍA</p>
-            <a class="btn btn--hero hero__cta" href="contacto.html">
+            <a class="btn btn--hero hero__cta" href="#contacto">
               VER MÁS
               <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
@@ -171,47 +171,594 @@
     </section>
 
     <!-- ============================================================
-         IDENTIDAD · Vista previa (Inicio)
+         IDENTIDAD · Misión, visión y valores
     ============================================================ -->
-    <section class="identity section section--alt" id="identidad">
+    <section class="identity section reveal" id="identidad">
       <div class="container">
-        <header class="section__header">
+        <header class="section__header reveal-inner">
           <p class="section__eyebrow">Quiénes somos</p>
           <h2 class="section__title">Identidad Corporativa</h2>
           <p class="section__lead">Los principios que guían nuestro trabajo y nuestro compromiso con un futuro más sostenible.</p>
         </header>
 
         <div class="identity__grid">
-          <article class="identity__card">
+          <article class="identity__card reveal-inner">
             <span class="identity__icon" aria-hidden="true">
               <i class="fa-solid fa-bullseye"></i>
             </span>
             <h3 class="identity__title">Nuestra Misión</h3>
-            <p class="identity__text">"Construir un futuro sostenible a través de soluciones ambientales innovadoras y de alta calidad, protegiendo el medio ambiente mientras promovemos el bienestar y el desarrollo económico."</p>
-            <a class="btn btn--primary" href="nosotros.html">Leer más</a>
+            <p class="identity__text">"Construir un futuro sostenible a través de soluciones ambientales innovadoras y de alta calidad, protegiendo el medio ambiente mientras promovemos el bienestar y el desarrollo económico. Nos comprometemos a actuar de manera ética y con responsabilidad social y medioambiental, cumpliendo siempre con la normativa vigente. Además, fomentamos un entorno de trabajo seguro y productivo, caracterizado por la equidad, el trabajo en equipo, la comunicación abierta, la responsabilidad personal y las oportunidades de crecimiento y desarrollo para nuestros colaboradores."</p>
           </article>
 
-          <article class="identity__card">
+          <article class="identity__card reveal-inner">
             <span class="identity__icon" aria-hidden="true">
               <i class="fa-solid fa-eye"></i>
             </span>
             <h3 class="identity__title">Nuestra Visión</h3>
-            <p class="identity__text">"Ser una empresa consolidada en el rubro ambiental, reconocida por ofrecer un servicio de calidad, responsable y cercano, con soluciones innovadoras y capacidad de adaptación para cada cliente."</p>
-            <a class="btn btn--primary" href="nosotros.html">Leer más</a>
+            <p class="identity__text">"Ser una empresa consolidada en el rubro ambiental, reconocida por ofrecer un servicio de calidad, responsable y cercano, con soluciones innovadoras y capacidad de adaptación para cada cliente, superando siempre las expectativas con excelencia y sostenibilidad."</p>
           </article>
 
-          <article class="identity__card identity__card--values">
+          <article class="identity__card identity__card--values reveal-inner">
             <span class="identity__icon" aria-hidden="true">
               <i class="fa-solid fa-handshake-angle"></i>
             </span>
             <h3 class="identity__title">Nuestros Valores</h3>
-            <p class="identity__text">Compromiso, Innovación, Responsabilidad y Trabajo en equipo son los pilares de SAI SpA.</p>
-            <a class="btn btn--primary" href="nosotros.html">Ver valores</a>
+
+            <ul class="values">
+              <li class="values__item reveal-inner">
+                <span class="values__icon" aria-hidden="true">
+                  <i class="fa-solid fa-seedling"></i>
+                </span>
+                <p class="values__text"><strong>Compromiso:</strong> Priorizar la protección del medio ambiente y adoptar prácticas sostenibles en todas nuestras operaciones.</p>
+              </li>
+              <li class="values__item reveal-inner">
+                <span class="values__icon" aria-hidden="true">
+                  <i class="fa-solid fa-lightbulb"></i>
+                </span>
+                <p class="values__text"><strong>Innovación:</strong> Fomentamos la creatividad y el desarrollo de soluciones ambientales avanzadas y efectivas.</p>
+              </li>
+              <li class="values__item reveal-inner">
+                <span class="values__icon" aria-hidden="true">
+                  <i class="fa-solid fa-scale-balanced"></i>
+                </span>
+                <p class="values__text"><strong>Responsabilidad:</strong> Actuar con ética y transparencia, cumpliendo la normativa vigente siguiendo los debidos procesos, impulsando así la responsabilidad social empresarial.</p>
+              </li>
+              <li class="values__item reveal-inner">
+                <span class="values__icon" aria-hidden="true">
+                  <i class="fa-solid fa-people-group"></i>
+                </span>
+                <p class="values__text"><strong>Trabajo en equipo:</strong> Promover la colaboración, la comunicación abierta y el respeto mutuo para alcanzar objetivos comunes y potenciar el crecimiento de nuestros colaboradores.</p>
+              </li>
+            </ul>
           </article>
         </div>
       </div>
     </section>
+
+    <!-- ============================================================
+         SERVICIOS · Seis líneas de trabajo
+    ============================================================ -->
+    <section class="services section section--alt reveal" id="servicios">
+      <div class="container">
+        <header class="section__header reveal-inner">
+          <p class="section__eyebrow">Lo que hacemos</p>
+          <h2 class="section__title">Nuestros Servicios</h2>
+          <p class="section__lead">Soluciones integrales para la industria y las PYMEs, con foco en el cumplimiento normativo y la sostenibilidad.</p>
+        </header>
+
+        <div class="services__grid">
+          <article class="service-card service-card--clickable reveal-inner" data-service-detail="ambientales" id="servicio-ambientales">
+            <span class="service-card__icon" aria-hidden="true">
+              <i class="fa-solid fa-leaf"></i>
+            </span>
+            <h3 class="service-card__title">Servicios Ambientales</h3>
+            <p class="service-card__text">Consultas de pertinencia, DIA, evaluación de impacto ambiental, gestión RETC y REP, emisiones atmosféricas y auditorías ambientales.</p>
+            <a class="service-card__link" href="#contacto" data-service="Servicios Ambientales">
+              Ver más
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <article class="service-card service-card--clickable reveal-inner" data-service-detail="sanitarios" id="servicio-sanitarios">
+            <span class="service-card__icon" aria-hidden="true">
+              <i class="fa-solid fa-file-medical"></i>
+            </span>
+            <h3 class="service-card__title">Servicios Sanitarios</h3>
+            <p class="service-card__text">Calificación industrial, informes sanitarios, bodegas de sustancias y residuos peligrosos, REAS, salas de rayos X y autoclave.</p>
+            <a class="service-card__link" href="#contacto" data-service="Servicios Sanitarios">
+              Ver más
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <article class="service-card service-card--clickable reveal-inner" data-service-detail="seguridad-laboral" id="servicio-seguridad-laboral">
+            <span class="service-card__icon" aria-hidden="true">
+              <i class="fa-solid fa-helmet-safety"></i>
+            </span>
+            <h3 class="service-card__title">Implementación de Seguridad Laboral</h3>
+            <p class="service-card__text">Matriz MIPER, capacitaciones y auditorías de seguridad y salud ocupacional para construir entornos de trabajo seguros.</p>
+            <a class="service-card__link" href="#contacto" data-service="Implementación de Seguridad Laboral">
+              Ver más
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <article class="service-card service-card--clickable reveal-inner" data-service-detail="permisos-municipales" id="servicio-permisos-municipales">
+            <span class="service-card__icon" aria-hidden="true">
+              <i class="fa-solid fa-building-columns"></i>
+            </span>
+            <h3 class="service-card__title">Permisos Municipales y Patentes Comerciales</h3>
+            <p class="service-card__text">Patente provisoria y definitiva, recepción definitiva y acompañamiento en trámites ante la Dirección de Obras Municipales.</p>
+            <a class="service-card__link" href="#contacto" data-service="Permisos Municipales y Patentes Comerciales">
+              Ver más
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <article class="service-card service-card--clickable reveal-inner" data-service-detail="economia-circular" id="servicio-economia-circular">
+            <span class="service-card__icon" aria-hidden="true">
+              <i class="fa-solid fa-recycle"></i>
+            </span>
+            <h3 class="service-card__title">Economía Circular y Sostenibilidad</h3>
+            <p class="service-card__text">Cálculo de huella de carbono, gestión de punto verde y retiro de residuos peligrosos y no peligrosos con gestores autorizados.</p>
+            <a class="service-card__link" href="#contacto" data-service="Economía Circular y Sostenibilidad">
+              Ver más
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <article class="service-card service-card--clickable reveal-inner" data-service-detail="capacitaciones" id="servicio-capacitaciones">
+            <span class="service-card__icon" aria-hidden="true">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </span>
+            <h3 class="service-card__title">Capacitaciones y Otros Servicios</h3>
+            <p class="service-card__text">Estudios de carga de combustible, sustancias químicas controladas, ruido y vibraciones, e informes de factibilidad de construcción.</p>
+            <a class="service-card__link" href="#contacto" data-service="Capacitaciones y Otros Servicios">
+              Ver más
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CLIENTES · Rubros que confían en nosotros
+    ============================================================ -->
+    <section class="clients section reveal" id="clientes">
+      <div class="container">
+        <header class="section__header reveal-inner">
+          <p class="section__eyebrow">Nuestros clientes</p>
+          <h2 class="section__title">Confían en nosotros</h2>
+          <p class="section__lead">Acompañamos a empresas de distintos rubros con soluciones ambientales y sanitarias a su medida.</p>
+        </header>
+
+        <ul class="clients__grid">
+          <li class="client-card reveal-inner">
+            <span class="client-card__icon" aria-hidden="true"><i class="fa-solid fa-seedling"></i></span>
+            <span class="client-card__name">Empresas agroquímicas</span>
+          </li>
+          <li class="client-card reveal-inner">
+            <span class="client-card__icon" aria-hidden="true"><i class="fa-solid fa-helmet-safety"></i></span>
+            <span class="client-card__name">Empresas del rubro químico para la construcción</span>
+          </li>
+          <li class="client-card reveal-inner">
+            <span class="client-card__icon" aria-hidden="true"><i class="fa-solid fa-tree"></i></span>
+            <span class="client-card__name">Empresas químicas para la industria maderera</span>
+          </li>
+          <li class="client-card reveal-inner">
+            <span class="client-card__icon" aria-hidden="true"><i class="fa-solid fa-tooth"></i></span>
+            <span class="client-card__name">Clínicas odontológicas</span>
+          </li>
+          <li class="client-card reveal-inner">
+            <span class="client-card__icon" aria-hidden="true"><i class="fa-solid fa-utensils"></i></span>
+            <span class="client-card__name">Restaurantes</span>
+          </li>
+          <li class="client-card reveal-inner">
+            <span class="client-card__icon" aria-hidden="true"><i class="fa-solid fa-champagne-glasses"></i></span>
+            <span class="client-card__name">Pubs</span>
+          </li>
+          <li class="client-card reveal-inner">
+            <span class="client-card__icon" aria-hidden="true"><i class="fa-solid fa-mug-hot"></i></span>
+            <span class="client-card__name">Cafeterías / Comida al paso</span>
+          </li>
+          <li class="client-card reveal-inner">
+            <span class="client-card__icon" aria-hidden="true"><i class="fa-solid fa-store"></i></span>
+            <span class="client-card__name">Minimarkets</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FAUNA · Galería fotográfica con lightbox
+    ============================================================ -->
+    <section class="wildlife section section--alt reveal" id="fauna">
+      <div class="container">
+        <header class="section__header reveal-inner">
+          <p class="section__eyebrow">Naturaleza chilena</p>
+          <h2 class="section__title">Galería de Fauna Chilena</h2>
+          <p class="section__lead">Una mirada a la biodiversidad que inspira nuestro compromiso con el medio ambiente.</p>
+        </header>
+
+        <div class="wildlife__grid">
+          <figure class="wildlife__figure reveal-inner">
+            <button
+              class="wildlife__trigger"
+              type="button"
+              data-lightbox
+              data-full="https://images.unsplash.com/photo-1522926193341-e9ffd686c60f?auto=format&amp;fit=crop&amp;w=1600&amp;q=85"
+              data-title="Siete Colores"
+              data-place="Humedal de Mantagua"
+              aria-label="Ampliar fotografía de Siete Colores en el Humedal de Mantagua">
+              <img
+                class="wildlife__image"
+                src="https://images.unsplash.com/photo-1522926193341-e9ffd686c60f?auto=format&amp;fit=crop&amp;w=800&amp;q=75"
+                alt="Siete Colores posado en el Humedal de Mantagua"
+                width="800" height="600" loading="lazy" decoding="async">
+              <span class="wildlife__zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+            </button>
+            <figcaption class="wildlife__caption">
+              <strong class="wildlife__name">Siete Colores</strong>
+              <span class="wildlife__place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Humedal de Mantagua</span>
+            </figcaption>
+          </figure>
+
+          <figure class="wildlife__figure reveal-inner">
+            <button
+              class="wildlife__trigger"
+              type="button"
+              data-lightbox
+              data-full="https://images.unsplash.com/photo-1555169062-013468b47731?auto=format&amp;fit=crop&amp;w=1600&amp;q=85"
+              data-title="Cernícalo"
+              data-place="Paine, sector Aculeo"
+              aria-label="Ampliar fotografía de Cernícalo en Paine, sector Aculeo">
+              <img
+                class="wildlife__image"
+                src="https://images.unsplash.com/photo-1555169062-013468b47731?auto=format&amp;fit=crop&amp;w=800&amp;q=75"
+                alt="Cernícalo en Paine, sector Aculeo"
+                width="800" height="600" loading="lazy" decoding="async">
+              <span class="wildlife__zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+            </button>
+            <figcaption class="wildlife__caption">
+              <strong class="wildlife__name">Cernícalo</strong>
+              <span class="wildlife__place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Paine, sector Aculeo</span>
+            </figcaption>
+          </figure>
+
+          <figure class="wildlife__figure reveal-inner">
+            <button
+              class="wildlife__trigger"
+              type="button"
+              data-lightbox
+              data-full="https://images.unsplash.com/photo-1480044965905-02098d419e96?auto=format&amp;fit=crop&amp;w=1600&amp;q=85"
+              data-title="Diucón"
+              data-place="Humedal de Mantagua"
+              aria-label="Ampliar fotografía de Diucón en el Humedal de Mantagua">
+              <img
+                class="wildlife__image"
+                src="https://images.unsplash.com/photo-1480044965905-02098d419e96?auto=format&amp;fit=crop&amp;w=800&amp;q=75"
+                alt="Diucón en el Humedal de Mantagua"
+                width="800" height="600" loading="lazy" decoding="async">
+              <span class="wildlife__zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+            </button>
+            <figcaption class="wildlife__caption">
+              <strong class="wildlife__name">Diucón</strong>
+              <span class="wildlife__place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Humedal de Mantagua</span>
+            </figcaption>
+          </figure>
+
+          <figure class="wildlife__figure reveal-inner">
+            <button
+              class="wildlife__trigger"
+              type="button"
+              data-lightbox
+              data-full="https://images.unsplash.com/photo-1775872626260-37882665a111?auto=format&amp;fit=crop&amp;w=1600&amp;q=85"
+              data-title="Huillín o Nutria chilena"
+              data-place="Laguna Verde, Ensenada, Región de los Lagos"
+              aria-label="Ampliar fotografía de Huillín o Nutria chilena en Laguna Verde, Ensenada, Región de los Lagos">
+              <img
+                class="wildlife__image"
+                src="https://images.unsplash.com/photo-1775872626260-37882665a111?auto=format&amp;fit=crop&amp;w=800&amp;q=75"
+                alt="Huillín o Nutria chilena en Laguna Verde, Ensenada, Región de los Lagos"
+                width="800" height="600" loading="lazy" decoding="async">
+              <span class="wildlife__zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+            </button>
+            <figcaption class="wildlife__caption">
+              <strong class="wildlife__name">Huillín o Nutria chilena</strong>
+              <span class="wildlife__place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Laguna Verde, Ensenada, Región de los Lagos</span>
+            </figcaption>
+          </figure>
+
+          <figure class="wildlife__figure reveal-inner">
+            <button
+              class="wildlife__trigger"
+              type="button"
+              data-lightbox
+              data-full="https://images.unsplash.com/photo-1452570053594-1b985d6ea890?auto=format&amp;fit=crop&amp;w=1600&amp;q=85"
+              data-title="Loro Tricahue"
+              data-place="Mirador de Loros Tricahues"
+              aria-label="Ampliar fotografía de Loro Tricahue en el Mirador de Loros Tricahues">
+              <img
+                class="wildlife__image"
+                src="https://images.unsplash.com/photo-1452570053594-1b985d6ea890?auto=format&amp;fit=crop&amp;w=800&amp;q=75"
+                alt="Loro Tricahue en el Mirador de Loros Tricahues"
+                width="800" height="600" loading="lazy" decoding="async">
+              <span class="wildlife__zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+            </button>
+            <figcaption class="wildlife__caption">
+              <strong class="wildlife__name">Loro Tricahue</strong>
+              <span class="wildlife__place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Mirador de Loros Tricahues</span>
+            </figcaption>
+          </figure>
+
+          <figure class="wildlife__figure reveal-inner">
+            <button
+              class="wildlife__trigger"
+              type="button"
+              data-lightbox
+              data-full="https://images.unsplash.com/photo-1484406566174-9da000fda645?auto=format&amp;fit=crop&amp;w=1600&amp;q=85"
+              data-title="Pudú"
+              data-place="Parque Nacional Vicente Pérez Rosales"
+              aria-label="Ampliar fotografía de Pudú en el Parque Nacional Vicente Pérez Rosales">
+              <img
+                class="wildlife__image"
+                src="https://images.unsplash.com/photo-1484406566174-9da000fda645?auto=format&amp;fit=crop&amp;w=800&amp;q=75"
+                alt="Pudú en el Parque Nacional Vicente Pérez Rosales"
+                width="800" height="600" loading="lazy" decoding="async">
+              <span class="wildlife__zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+            </button>
+            <figcaption class="wildlife__caption">
+              <strong class="wildlife__name">Pudú</strong>
+              <span class="wildlife__place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Parque Nacional Vicente Pérez Rosales</span>
+            </figcaption>
+          </figure>
+
+          <figure class="wildlife__figure reveal-inner">
+            <button
+              class="wildlife__trigger"
+              type="button"
+              data-lightbox
+              data-full="https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&amp;fit=crop&amp;w=1600&amp;q=85"
+              data-title="Carancho Cordillerano"
+              data-place="Farellones"
+              aria-label="Ampliar fotografía de Carancho Cordillerano en Farellones">
+              <img
+                class="wildlife__image"
+                src="https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&amp;fit=crop&amp;w=800&amp;q=75"
+                alt="Carancho Cordillerano en Farellones"
+                width="800" height="600" loading="lazy" decoding="async">
+              <span class="wildlife__zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+            </button>
+            <figcaption class="wildlife__caption">
+              <strong class="wildlife__name">Carancho Cordillerano</strong>
+              <span class="wildlife__place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Farellones</span>
+            </figcaption>
+          </figure>
+
+          <figure class="wildlife__figure reveal-inner">
+            <button
+              class="wildlife__trigger"
+              type="button"
+              data-lightbox
+              data-full="https://images.unsplash.com/photo-1543549790-8b5f4a028cfb?auto=format&amp;fit=crop&amp;w=1600&amp;q=85"
+              data-title="Tucúquere"
+              data-place="Camino a Farellones"
+              aria-label="Ampliar fotografía de Tucúquere en el camino a Farellones">
+              <img
+                class="wildlife__image"
+                src="https://images.unsplash.com/photo-1543549790-8b5f4a028cfb?auto=format&amp;fit=crop&amp;w=800&amp;q=75"
+                alt="Tucúquere en el camino a Farellones"
+                width="800" height="600" loading="lazy" decoding="async">
+              <span class="wildlife__zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+            </button>
+            <figcaption class="wildlife__caption">
+              <strong class="wildlife__name">Tucúquere</strong>
+              <span class="wildlife__place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Camino a Farellones</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         COLABORADORES · Logos de la red de colaboración
+    ============================================================ -->
+    <section class="partners section reveal" id="colaboradores">
+      <div class="container">
+        <header class="section__header reveal-inner">
+          <p class="section__eyebrow">Red de colaboración</p>
+          <h2 class="section__title">Nuestros Colaboradores</h2>
+          <p class="section__lead">Trabajamos junto a organizaciones que comparten nuestra visión de sostenibilidad.</p>
+        </header>
+
+        <ul class="partners__grid">
+          <li class="partners__item reveal-inner">
+            <a class="partners__link" href="https://www.instagram.com/gps_fh.servielectronics/" target="_blank" rel="noopener noreferrer">
+              <img class="partners__logo" src="assets/img/partners/gps-fh.jpeg" alt="GPS FH Servielectronics" width="500" height="500" loading="lazy" decoding="async">
+            </a>
+          </li>
+          <li class="partners__item reveal-inner">
+            <a class="partners__link" href="https://amomi.cl/" target="_blank" rel="noopener noreferrer">
+              <img class="partners__logo" src="assets/img/partners/amomi.png" alt="AMOMI" width="461" height="461" loading="lazy" decoding="async">
+            </a>
+          </li>
+          <li class="partners__item reveal-inner">
+            <span class="partners__link">
+              <img class="partners__logo" src="assets/img/partners/colaborador-3.jpg" alt="Colaborador de SAI SpA" width="236" height="236" loading="lazy" decoding="async">
+            </span>
+          </li>
+          <li class="partners__item reveal-inner">
+            <a class="partners__link" href="https://www.instagram.com/comiteambientaldelampa/" target="_blank" rel="noopener noreferrer">
+              <img class="partners__logo" src="assets/img/partners/comite-lampa.jpg" alt="Comité Ambiental de Lampa" width="500" height="500" loading="lazy" decoding="async">
+            </a>
+          </li>
+          <li class="partners__item reveal-inner">
+            <a class="partners__link" href="https://biocys.com/" target="_blank" rel="noopener noreferrer">
+              <img class="partners__logo" src="assets/img/partners/biocys.jpg" alt="BIOCYS" width="600" height="726" loading="lazy" decoding="async">
+            </a>
+          </li>
+          <li class="partners__item reveal-inner">
+            <a class="partners__link" href="https://www.instagram.com/robertoarena.fotografia/" target="_blank" rel="noopener noreferrer">
+              <img class="partners__logo" src="assets/img/partners/roberto-arena.png" alt="Roberto Arena Fotografía" width="500" height="500" loading="lazy" decoding="async">
+            </a>
+          </li>
+          <li class="partners__item reveal-inner">
+            <a class="partners__link" href="https://agunsa.com/" target="_blank" rel="noopener noreferrer">
+              <img class="partners__logo" src="assets/img/partners/agunsa.png" alt="AGUNSA" width="600" height="600" loading="lazy" decoding="async">
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACTO · Formulario con validación en JavaScript
+    ============================================================ -->
+    <section class="contact section reveal" id="contacto">
+      <div class="container">
+        <div class="contact__grid reveal-inner">
+          <div class="contact__intro reveal-inner">
+            <p class="section__eyebrow">Contáctanos</p>
+            <h2 class="contact__title">Ante cualquier duda, contáctanos.</h2>
+            <p class="contact__lead">Completa el formulario y cuéntanos qué necesitas. Nuestro equipo te responderá a la brevedad.</p>
+
+            <ul class="contact__bullets">
+              <li class="contact__bullet reveal-inner">
+                <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+                <span>Asesoría ambiental y sanitaria</span>
+              </li>
+              <li class="contact__bullet reveal-inner">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                <span>Cumplimiento normativo</span>
+              </li>
+              <li class="contact__bullet reveal-inner">
+                <i class="fa-solid fa-handshake-angle" aria-hidden="true"></i>
+                <span>Atención personalizada</span>
+              </li>
+            </ul>
+          </div>
+
+          <form class="contact__form reveal-inner" id="contact-form" novalidate>
+            <div class="form__grid">
+              <div class="form__field">
+                <label class="form__label" for="nombre">Nombre Completo <span class="form__required" aria-hidden="true">*</span></label>
+                <input class="form__input" type="text" id="nombre" name="nombre" autocomplete="name" required aria-describedby="nombre-error">
+                <p class="form__error" id="nombre-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form__field">
+                <label class="form__label" for="email">Correo Electrónico <span class="form__required" aria-hidden="true">*</span></label>
+                <input class="form__input" type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
+                <p class="form__error" id="email-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form__field">
+                <label class="form__label" for="telefono">Teléfono <span class="form__required" aria-hidden="true">*</span></label>
+                <input class="form__input" type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" required aria-describedby="telefono-error">
+                <p class="form__error" id="telefono-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form__field">
+                <label class="form__label" for="asunto">Asunto <span class="form__required" aria-hidden="true">*</span></label>
+                <input class="form__input" type="text" id="asunto" name="asunto" required aria-describedby="asunto-error">
+                <p class="form__error" id="asunto-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form__field form__field--full">
+                <label class="form__label" for="mensaje">Mensaje <span class="form__required" aria-hidden="true">*</span></label>
+                <textarea class="form__textarea" id="mensaje" name="mensaje" rows="5" required aria-describedby="mensaje-error"></textarea>
+                <p class="form__error" id="mensaje-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form__field form__field--privacy">
+                <input class="form__checkbox" type="checkbox" id="privacidad" name="privacidad" required aria-describedby="privacidad-error">
+                <label class="form__label form__label--privacy" for="privacidad">
+                  <span class="form__required" aria-hidden="true">*</span>
+                  Acepto los <strong>términos y políticas de privacidad</strong>. Sus datos serán utilizados únicamente para contactarlo en relación a su consulta. <a href="#" class="privacy-link">Leer políticas de privacidad</a>
+                </label>
+                <p class="form__error" id="privacidad-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="form__actions">
+              <button class="btn btn--primary contact__submit" type="submit">
+                Enviar
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+              </button>
+              <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- ============================================================
+       MODAL · Detalle de servicio (ventana flotante con fondo difuminado)
+  ============================================================ -->
+  <dialog class="service-modal" id="service-modal">
+    <div class="service-modal__overlay"></div>
+    <div class="service-modal__panel">
+      <button class="service-modal__close" type="button" aria-label="Cerrar detalle de servicio">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <div class="service-modal__content">
+        <h2 class="service-modal__title" id="modal-service-title">Título del servicio</h2>
+        <ul class="service-modal__list" id="modal-service-list">
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============================================================
+       MODAL · Políticas de privacidad
+  ============================================================ -->
+  <dialog class="privacy-modal" id="privacy-modal">
+    <div class="privacy-modal__panel">
+      <button class="privacy-modal__close" type="button" aria-label="Cerrar políticas de privacidad">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <div class="privacy-modal__content">
+        <h2 class="privacy-modal__title">Políticas de Privacidad</h2>
+        <p class="privacy-modal__text">
+          En Soluciones Ambientales Integrales SpA (SAI SpA) nos comprometemos a proteger la privacidad de sus datos personales.
+          La información que nos proporcione a través de este formulario (nombre, correo electrónico, teléfono, asunto y mensaje)
+          será utilizada únicamente con el propósito de contactarlo y responder a su consulta o solicitud de asesoría.
+        </p>
+        <ul class="privacy-modal__list">
+          <li class="privacy-modal__item">Sus datos no serán compartidos con terceros sin su consentimiento previo.</li>
+          <li class="privacy-modal__item">La información se almacena de forma segura y se conserva únicamente el tiempo necesario para atender su solicitud.</li>
+          <li class="privacy-modal__item">Puede solicitar la modificación o eliminación de sus datos en cualquier momento contactándonos directamente.</li>
+          <li class="privacy-modal__item">Al enviar el formulario, acepta que sus datos sean utilizados exclusivamente para fines de contacto comercial y atención de consultas.</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============================================================
+       LIGHTBOX · Visor modal de la galería de fauna
+  ============================================================ -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox__panel">
+      <button class="lightbox__close" type="button" aria-label="Cerrar visor" data-lightbox-close>
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+
+      <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Ver fotografía anterior" data-lightbox-prev>
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+
+      <figure class="lightbox__figure">
+        <img class="lightbox__image" id="lightbox-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+        <figcaption class="lightbox__caption" id="lightbox-caption"></figcaption>
+      </figure>
+
+      <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Ver fotografía siguiente" data-lightbox-next>
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+    </div>
+  </dialog>
 
   <!-- ============================================================
        FOOTER · Identidad, sobre nosotros y redes sociales
@@ -219,8 +766,8 @@
   <footer class="footer" id="pie">
     <div class="footer__main">
       <div class="container footer__grid">
-        <div class="footer__brand">
-          <a class="footer__logo" href="index.html" aria-label="SAI SpA, ir al inicio">
+        <div class="footer__brand reveal-inner">
+          <a class="footer__logo" href="#inicio" aria-label="SAI SpA, ir al inicio">
             <img
               class="footer__logo-img"
               src="assets/img/brand/sai-logo-white.png"
@@ -231,30 +778,30 @@
           <p class="footer__tagline">Asesoría y gestión ambiental y sanitaria para la industria y las PYMEs.</p>
         </div>
 
-        <div class="footer__about">
+        <div class="footer__about reveal-inner">
           <h2 class="footer__title">Sobre nosotros</h2>
           <p class="footer__text">"Somos Soluciones Ambientales Integrales SpA o SAI SpA, una empresa chilena dedicada a la asesoría y gestión ambiental y sanitaria para la industria y PYMEs. Ofrecemos soluciones integrales y garantizamos el cumplimiento normativo, destacándonos por nuestra excelencia, innovación y sostenibilidad."</p>
         </div>
 
-        <div class="footer__social-block">
+        <div class="footer__social-block reveal-inner">
           <h2 class="footer__title">Síguenos</h2>
           <ul class="footer__social">
-            <li class="footer__social-item">
+            <li class="footer__social-item reveal-inner">
               <a class="footer__social-link" href="https://www.instagram.com/solucionesambientalesi" target="_blank" rel="noopener noreferrer" aria-label="Instagram de SAI SpA">
                 <i class="fa-brands fa-instagram" aria-hidden="true"></i>
               </a>
             </li>
-            <li class="footer__social-item">
+            <li class="footer__social-item reveal-inner">
               <a class="footer__social-link" href="https://www.linkedin.com/company/soluciones-ambientales-integrales-spa/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de SAI SpA">
                 <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
               </a>
             </li>
-            <li class="footer__social-item">
+            <li class="footer__social-item reveal-inner">
               <a class="footer__social-link" href="#" data-social-placeholder aria-label="Facebook de SAI SpA (próximamente)">
                 <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
               </a>
             </li>
-            <li class="footer__social-item">
+            <li class="footer__social-item reveal-inner">
               <a class="footer__social-link" href="https://wa.me/968466821" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de SAI SpA">
                 <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
               </a>

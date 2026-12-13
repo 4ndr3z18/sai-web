@@ -784,4 +784,30 @@
     if (serviceModal) serviceModal.removeAttribute('open');
     if (privacyModal) privacyModal.removeAttribute('open');
   });
+
+  /* ------------------------------------------------------------------------
+     Scroll Reveal · Aparición de elementos al hacer scroll
+   ------------------------------------------------------------------------ */
+  const revealElements = $$('.reveal, .reveal-inner');
+
+  if (revealElements.length && 'IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      }
+    );
+
+    revealElements.forEach((el) => {
+      revealObserver.observe(el);
+    });
+  }
 })();

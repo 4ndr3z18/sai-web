@@ -1864,6 +1864,59 @@ article[id] {
 }
 
 /* ==========================================================================
+   14. SCROLL REVEAL · Aparición de elementos al hacer scroll
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-inner {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.reveal-inner.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Retrasos escalonados para los elementos interiores */
+.reveal-inner:nth-child(1) { transition-delay: 0.1s; }
+.reveal-inner:nth-child(2) { transition-delay: 0.2s; }
+.reveal-inner:nth-child(3) { transition-delay: 0.3s; }
+.reveal-inner:nth-child(4) { transition-delay: 0.4s; }
+.reveal-inner:nth-child(5) { transition-delay: 0.5s; }
+.reveal-inner:nth-child(6) { transition-delay: 0.6s; }
+.reveal-inner:nth-child(7) { transition-delay: 0.7s; }
+.reveal-inner:nth-child(8) { transition-delay: 0.8s; }
+
+/* Respeta preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-inner {
+    transition: none;
+    transform: none;
+  }
+
+  .reveal,
+  .reveal-inner {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
    15. MEDIA QUERIES (Mobile First)
    ========================================================================== */
 
