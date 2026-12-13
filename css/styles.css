@@ -754,19 +754,6 @@ article[id] {
     transform var(--transition-base);
 }
 
-.identity__card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--color-secondary), var(--color-accent));
-  transform: scaleX(0.28);
-  transform-origin: left;
-  transition: transform var(--transition-slow);
-}
-
 .identity__card {
   border-color: var(--color-border);
   box-shadow: var(--shadow-sm);
@@ -2046,10 +2033,6 @@ article[id] {
     border-color: var(--color-secondary);
     box-shadow: var(--shadow-md);
     transform: translateY(-4px);
-  }
-
-  .identity__card:hover::before {
-    transform: scaleX(1);
   }
 
   /* Navegación horizontal */
