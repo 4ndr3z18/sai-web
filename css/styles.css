@@ -100,8 +100,14 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+html,
 body {
   margin: 0;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+body {
   font-family: var(--font-main);
   font-size: var(--text-base);
   line-height: var(--line-base);
@@ -978,28 +984,32 @@ article[id] {
 .service-modal {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100dvh;
+  max-width: 100vw;
+  max-height: 100dvh;
   margin: 0;
   padding: 0;
   overflow: hidden;
   background-color: transparent;
-  border: 0;
+  border: none;
   z-index: 200;
 }
 
 .service-modal::backdrop {
-  background-color: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background-color: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .service-modal__overlay {
   position: absolute;
   inset: 0;
+  width: 100vw;
+  height: 100dvh;
   background-color: rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   cursor: pointer;
 }
 
@@ -1093,20 +1103,22 @@ article[id] {
 .privacy-modal {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100dvh;
+  max-width: 100vw;
+  max-height: 100dvh;
   margin: 0;
   padding: 0;
   overflow: hidden;
   background-color: transparent;
-  border: 0;
+  border: none;
   z-index: 200;
 }
 
 .privacy-modal::backdrop {
-  background-color: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background-color: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .privacy-modal__panel {
@@ -1373,21 +1385,21 @@ article[id] {
 .lightbox {
   position: fixed;
   inset: 0;
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  max-height: none;
+  width: 100vw;
+  height: 100dvh;
+  max-width: 100vw;
+  max-height: 100dvh;
   padding: 0;
   margin: 0;
   overflow: hidden;
   background-color: transparent;
-  border: 0;
+  border: none;
 }
 
 .lightbox::backdrop {
-  background-color: var(--color-lightbox-backdrop);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background-color: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .lightbox__panel {
