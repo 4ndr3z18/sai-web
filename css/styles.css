@@ -1282,6 +1282,19 @@ article[id] {
   transform: scale(1.08);
 }
 
+/* Ajuste de enfoque individual para centrar mejor cada animal */
+.wildlife__image--cernicalo {
+  object-position: center 65%;
+}
+
+.wildlife__image--tucuquere {
+  object-position: center 65%;
+}
+
+.wildlife__image--pudu {
+  object-position: center 35%;
+}
+
 .wildlife__trigger::after {
   content: "";
   position: absolute;
