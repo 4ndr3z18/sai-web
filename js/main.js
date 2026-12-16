@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SAI SpA — JavaScript principal (Vanilla ES6+)
+   SAI Consultora — JavaScript principal (Vanilla ES6+)
    Módulos: navegación, slider, lightbox, formulario, modales y utilidades de scroll
    ========================================================================== */
 (() => {
@@ -151,7 +151,7 @@
     if (event.matches) closeNav();
   });
 
-  /* Escape cierra primero el dropdown y luego el panel móvil. */
+  /* Escape cierra el panel móvil. */
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
 
@@ -416,7 +416,7 @@
 
       lightboxImage.src = item.full;
       lightboxImage.alt = item.alt;
-      lightboxCaption.textContent = `${item.title} — ${item.place}`;
+      lightboxCaption.textContent = `${item.title}, ${item.place}`;
 
       preloadNeighbours();
     };
@@ -498,7 +498,7 @@
   const contactForm = $('#contact-form');
 
   if (contactForm) {
-    const fields = $$('.form__input, .form__textarea', contactForm);
+    const fields = $$('.form__input, .form__textarea, .form__checkbox', contactForm);
     const status = $('#form-status');
 
     const validationMessages = {
@@ -564,7 +564,7 @@
       });
     });
 
-    contactForm.addEventListener('submit', (event) => {
+    contactForm.addEventListener('submit', async (event) => {
       event.preventDefault();
 
       const results = fields.map((field) => validateField(field));
@@ -579,6 +579,29 @@
 
       const nameField = contactForm.elements.namedItem('nombre');
       const name = nameField ? nameField.value.trim() : '';
+      const submitButton = $('button[type="submit"]', contactForm);
+
+      if (submitButton) submitButton.disabled = true;
+      if (status) status.textContent = 'Enviando…';
+
+      /* Envío a Netlify Forms (el formulario se detecta por data-netlify). */
+      try {
+        const response = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(contactForm)).toString()
+        });
+
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      } catch (error) {
+        if (status) {
+          status.textContent = 'No pudimos enviar tu mensaje. Inténtalo nuevamente en unos minutos.';
+        }
+        if (submitButton) submitButton.disabled = false;
+        return;
+      }
+
+      if (submitButton) submitButton.disabled = false;
 
       if (status) {
         status.textContent = `✓ ¡Gracias${name ? `, ${name}` : ''}! Tu mensaje fue enviado correctamente. Te contactaremos a la brevedad.`;
@@ -603,7 +626,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     Modal de detalle de servicios (servicios.html)
+     Modal de detalle de servicios
    ------------------------------------------------------------------------ */
   const serviceModal = $('#service-modal');
   const serviceModalTitle = $('#modal-service-title');
@@ -711,6 +734,14 @@
       event.preventDefault();
       openServiceModal(card.dataset.serviceDetail);
     });
+
+    /* Acceso por teclado: Enter o Espacio sobre la tarjeta abren el detalle. */
+    card.addEventListener('keydown', (event) => {
+      if (event.target !== card) return;
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      openServiceModal(card.dataset.serviceDetail);
+    });
   });
 
   if (serviceModalClose) {
@@ -728,7 +759,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Modal de políticas de privacidad (contacto.html)
+     Modal de políticas de privacidad
    ------------------------------------------------------------------------ */
   const privacyModal = $('#privacy-modal');
   const privacyClose = $('.privacy-modal__close');

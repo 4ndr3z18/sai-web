@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SAI SpA — Hoja de estilos principal
+   SAI Consultora — Hoja de estilos principal
    Metodología: BEM · Enfoque: Mobile First · Layout: Flexbox + CSS Grid
    ========================================================================== */
 
@@ -8,13 +8,20 @@
    ========================================================================== */
 :root {
   /* Paleta corporativa */
-  --color-primary: #1b5e20;
-  --color-primary-dark: #0d3b12;
-  --color-secondary: #2e7d32;
-  --color-accent: #4caf50;
+  /* Brand Board 2026 */
+  --color-bosque: #2d664c;
+  --color-agua: #67bee5;
+  --color-cielo: #18496b;
+  --color-tierra: #dbca9c;
+  --color-ciclo: #111111;
+
+  --color-primary: var(--color-bosque);
+  --color-primary-dark: #1f4a37;
+  --color-secondary: var(--color-bosque);
+  --color-accent: var(--color-agua);
   --color-bg-light: #f4f7f5;
   --color-surface: #ffffff;
-  --color-text-main: #1f2933;
+  --color-text-main: var(--color-ciclo);
   --color-text-muted: #52606d;
 
   /* Colores de apoyo */
@@ -27,21 +34,22 @@
   --color-success-bg: #e8f5ec;
   --color-success-border: #b7dfc3;
   --color-overlay: rgba(0, 0, 0, 0.55);
-  --color-nav-overlay: rgba(13, 59, 18, 0.6);
+  --color-nav-overlay: rgba(31, 74, 55, 0.6);
   --color-hero-glass: rgba(255, 255, 255, 0.14);
   --color-hero-border: rgba(255, 255, 255, 0.4);
   --color-hero-dot: rgba(255, 255, 255, 0.45);
-  --color-hero-subtitle: #c8e6c9;
+  --color-hero-subtitle: var(--color-tierra);
   --color-footer-text: rgba(255, 255, 255, 0.75);
   --color-footer-muted: rgba(255, 255, 255, 0.7);
   --color-footer-border: rgba(255, 255, 255, 0.16);
-  --color-footer-highlight: #a5d6a7;
-  --color-focus-ring: rgba(76, 175, 80, 0.28);
-  --color-wildlife-overlay: rgba(13, 59, 18, 0.55);
-  --color-lightbox-backdrop: rgba(6, 20, 9, 0.92);
+  --color-footer-highlight: var(--color-tierra);
+  --color-focus-ring: rgba(103, 190, 229, 0.35);
+  --color-wildlife-overlay: rgba(31, 74, 55, 0.55);
+  --color-lightbox-backdrop: rgba(17, 17, 17, 0.92);
 
   /* Tipografía */
-  --font-main: 'Montserrat', sans-serif;
+  --font-main: 'Open Sans', sans-serif;
+  --font-heading: 'Barlow', sans-serif;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
@@ -77,9 +85,9 @@
   --radius-md: 0.9rem;
   --radius-lg: 1.25rem;
   --radius-pill: 999px;
-  --shadow-sm: 0 2px 10px rgba(13, 59, 18, 0.06);
-  --shadow-md: 0 14px 34px rgba(13, 59, 18, 0.12);
-  --shadow-lg: 0 26px 70px rgba(8, 30, 12, 0.3);
+  --shadow-sm: 0 2px 10px rgba(31, 74, 55, 0.06);
+  --shadow-md: 0 14px 34px rgba(31, 74, 55, 0.12);
+  --shadow-lg: 0 26px 70px rgba(17, 17, 17, 0.3);
   --transition-fast: 180ms ease;
   --transition-base: 300ms ease;
   --transition-slow: 500ms ease;
@@ -120,6 +128,19 @@ button,
 input,
 textarea {
   font-family: var(--font-main);
+}
+
+h1,
+h2,
+h3,
+.btn,
+.nav__link,
+.section__eyebrow,
+.hero__eyebrow,
+.hero__subtitle,
+.service-card__link,
+.wildlife__name {
+  font-family: var(--font-heading);
 }
 
 h1,
@@ -187,7 +208,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid var(--color-cielo);
   outline-offset: 3px;
 }
 
@@ -265,14 +286,6 @@ article[id] {
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-}
-
-.section__eyebrow::before {
-  content: "";
-  width: 1.75rem;
-  height: 2px;
-  background-color: var(--color-accent);
-  border-radius: var(--radius-pill);
 }
 
 .section__title {
@@ -620,17 +633,11 @@ article[id] {
 }
 
 .hero__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  padding: var(--space-2) var(--space-4);
   color: var(--color-surface);
   font-size: var(--text-xs);
   font-weight: 800;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  background-color: var(--color-hero-glass);
-  border: 1px solid var(--color-hero-border);
-  border-radius: var(--radius-pill);
 }
 
 .hero__title {
@@ -851,27 +858,10 @@ article[id] {
     transform var(--transition-base);
 }
 
-.service-card::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 3px;
-  background-color: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--transition-slow);
-}
-
 .service-card:hover {
   border-color: var(--color-secondary);
   box-shadow: var(--shadow-md);
   transform: translateY(-5px);
-}
-
-.service-card:hover::after {
-  transform: scaleX(1);
 }
 
 .service-card__icon {
@@ -1229,7 +1219,6 @@ article[id] {
 .client-card:hover {
   border-color: var(--color-accent);
   box-shadow: var(--shadow-sm);
-  transform: translateY(-3px);
 }
 
 .client-card__icon {
@@ -1532,7 +1521,6 @@ article[id] {
   background-color: var(--color-surface);
   border-color: var(--color-accent);
   box-shadow: var(--shadow-sm);
-  transform: translateY(-3px);
 }
 
 .partners__link {
@@ -1844,7 +1832,7 @@ article[id] {
 .footer__bottom {
   padding-block: var(--space-4);
   text-align: center;
-  background-color: var(--color-primary-dark);
+  background-color: var(--color-ciclo);
   border-top: 1px solid var(--color-footer-border);
 }
 
@@ -1923,16 +1911,6 @@ article[id] {
   opacity: 1;
   transform: translateY(0);
 }
-
-/* Retrasos escalonados para los elementos interiores */
-.reveal-inner:nth-child(1) { transition-delay: 0.1s; }
-.reveal-inner:nth-child(2) { transition-delay: 0.2s; }
-.reveal-inner:nth-child(3) { transition-delay: 0.3s; }
-.reveal-inner:nth-child(4) { transition-delay: 0.4s; }
-.reveal-inner:nth-child(5) { transition-delay: 0.5s; }
-.reveal-inner:nth-child(6) { transition-delay: 0.6s; }
-.reveal-inner:nth-child(7) { transition-delay: 0.7s; }
-.reveal-inner:nth-child(8) { transition-delay: 0.8s; }
 
 /* Respeta preferencia de movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
@@ -2049,7 +2027,6 @@ article[id] {
   .identity__card:hover {
     border-color: var(--color-secondary);
     box-shadow: var(--shadow-md);
-    transform: translateY(-4px);
   }
 
   /* Navegación horizontal */
