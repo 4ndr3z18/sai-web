@@ -2435,3 +2435,90 @@ article[id] {
     padding-top: var(--space-4);
   }
 }
+
+/* ==========================================================================
+   18. PARIDAD EN CELULAR Y TABLET
+   ========================================================================== */
+@media (max-width: 767.98px) {
+  .hero__content {
+    gap: var(--space-8);
+    padding-block: calc(var(--header-height) + var(--space-6)) 8.75rem;
+  }
+
+  .hero__visual {
+    display: block;
+    justify-self: center;
+    width: min(72%, 17rem);
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 50% 50% var(--radius-md) var(--radius-md) / 40% 40% var(--radius-md) var(--radius-md);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .hero__visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 60%;
+  }
+}
+
+@media (max-width: 1359.98px) {
+  .hero__social {
+    position: absolute;
+    bottom: 4.5rem;
+    left: 50%;
+    z-index: 4;
+    display: flex;
+    gap: var(--space-4);
+    transform: translateX(-50%);
+  }
+
+  .hero__social a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--color-surface);
+    border: 1px solid var(--color-hero-border);
+    border-radius: 50%;
+  }
+
+  .hero__social-label {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1359.98px) {
+  .hero__social {
+    bottom: var(--space-5);
+  }
+}
+
+/* Pantallas táctiles: no existe el hover, se muestra todo. */
+@media (hover: none) {
+  .service-card .service-card__text,
+  .service-card .service-card__link {
+    opacity: 1;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .service-card .service-card__text {
+    margin-top: var(--space-3);
+  }
+
+  .service-card .service-card__link {
+    margin-top: var(--space-2);
+  }
+
+  .partners__logo {
+    filter: none;
+    opacity: 1;
+  }
+
+  .wildlife__zoom {
+    opacity: 1;
+    transform: none;
+  }
+}
