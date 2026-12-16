@@ -653,7 +653,7 @@
         'Calificación industrial sanitaria',
         'Informes sanitarios para instalaciones',
         'Gestión de bodegas de sustancias y residuos peligrosos',
-        'REAS (Registro de Empresas y Actividades Sanitarias)',
+        'REAS (Residuos de Establecimientos de Atención de Salud)',
         'Acondicionamiento de salas de rayos X',
         'Certificación de autoclaves y esterilización'
       ]
@@ -750,7 +750,7 @@
 
   if (serviceModal) {
     serviceModal.addEventListener('click', (event) => {
-      if (event.target === serviceModal) closeServiceModal();
+      if (event.target === serviceModal || event.target.classList.contains('service-modal__overlay')) closeServiceModal();
     });
 
     serviceModal.addEventListener('keydown', (event) => {
