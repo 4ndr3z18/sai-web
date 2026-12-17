@@ -661,7 +661,7 @@
             </ul>
           </div>
 
-          <form class="contact__form reveal-inner" id="contact-form" name="contacto" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <form class="contact__form reveal-inner" id="contact-form" name="contacto" method="POST" action="/" data-netlify="true" data-netlify-recaptcha="true" netlify-honeypot="bot-field" novalidate>
             <input type="hidden" name="form-name" value="contacto">
             <p class="form__honeypot" hidden>
               <label>No completar este campo: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
@@ -705,6 +705,11 @@
                 </label>
                 <p class="form__error" id="privacidad-error" aria-live="polite"></p>
               </div>
+            </div>
+
+            <div class="form__captcha">
+              <div data-netlify-recaptcha="true"></div>
+              <p class="form__error" id="captcha-error" aria-live="polite"></p>
             </div>
 
             <div class="form__actions">

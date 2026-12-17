@@ -577,6 +577,17 @@
         return;
       }
 
+      /* reCAPTCHA de Netlify: solo existe en el sitio publicado. */
+      const captchaField = contactForm.elements.namedItem('g-recaptcha-response');
+      const captchaError = $('#captcha-error');
+      const captchaOk = !captchaField || captchaField.value !== '';
+
+      if (captchaError) captchaError.textContent = captchaOk ? '' : 'Marca la casilla "No soy un robot" para continuar.';
+      if (!captchaOk) {
+        if (status) status.textContent = '';
+        return;
+      }
+
       const nameField = contactForm.elements.namedItem('nombre');
       const name = nameField ? nameField.value.trim() : '';
       const submitButton = $('button[type="submit"]', contactForm);
@@ -598,6 +609,7 @@
           status.textContent = 'No pudimos enviar tu mensaje. Inténtalo nuevamente en unos minutos.';
         }
         if (submitButton) submitButton.disabled = false;
+        window.grecaptcha?.reset?.();
         return;
       }
 
@@ -608,6 +620,7 @@
       }
 
       contactForm.reset();
+      window.grecaptcha?.reset?.();
 
       fields.forEach((field) => {
         field.removeAttribute('aria-invalid');

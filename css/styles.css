@@ -1736,6 +1736,19 @@ article[id] {
   line-height: 1.3;
 }
 
+.form__captcha {
+  margin-block: var(--space-4);
+}
+
+/* El widget de reCAPTCHA mide 304px fijos: se reduce en pantallas angostas. */
+@media (max-width: 399.98px) {
+  .form__captcha .g-recaptcha {
+    transform: scale(0.82);
+    transform-origin: left top;
+    height: 64px;
+  }
+}
+
 .form__actions {
   display: flex;
   flex-direction: column;
