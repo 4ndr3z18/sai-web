@@ -501,21 +501,79 @@
     const fields = $$('.form__input, .form__textarea, .form__checkbox', contactForm);
     const status = $('#form-status');
 
+    /* Reglas del número nacional (sin código) según el país elegido. */
+    const phoneRules = {
+      56: { pattern: /^[2-9]\d{8}$/, example: '9 1234 5678', message: 'Ingresa un número chileno de 9 dígitos, por ejemplo 9 1234 5678.' },
+      54: { pattern: /^\d{10,11}$/, example: '11 2345 6789' },
+      591: { pattern: /^\d{8}$/, example: '7123 4567' },
+      55: { pattern: /^\d{10,11}$/, example: '11 91234 5678' },
+      57: { pattern: /^\d{10}$/, example: '301 234 5678' },
+      593: { pattern: /^\d{8,9}$/, example: '99 123 4567' },
+      34: { pattern: /^[6-9]\d{8}$/, example: '612 345 678' },
+      1: { pattern: /^[2-9]\d{9}$/, example: '201 555 0123' },
+      52: { pattern: /^\d{10}$/, example: '55 1234 5678' },
+      51: { pattern: /^\d{8,9}$/, example: '912 345 678' }
+    };
+
+    const phoneInput = $('#telefono', contactForm);
+    const phoneCountry = $('#telefono-pais', contactForm);
+    const messageInput = $('#mensaje', contactForm);
+    const messageCounter = $('#mensaje-contador', contactForm);
+
+    const nationalNumber = (value) => {
+      const code = phoneCountry.value;
+      let digits = value.replace(/\D/g, '');
+      /* Si escribió o autocompletó el número con su código, se quita. */
+      if (code && value.trim().startsWith('+') && digits.startsWith(code)) digits = digits.slice(code.length);
+      if (code === '56' && digits.length === 11 && digits.startsWith('56')) digits = digits.slice(2);
+      return digits;
+    };
+
+    const isFakeNumber = (digits) =>
+      /^(\d)\1+$/.test(digits.slice(1)) || ['123456789', '987654321'].includes(digits);
+
+    const isValidPhone = (value) => {
+      if (!/^\+?[\d\s().-]+$/.test(value.trim())) return false;
+      if (!phoneCountry.value) {
+        return value.trim().startsWith('+') && /^\d{8,15}$/.test(value.replace(/\D/g, ''));
+      }
+      const digits = nationalNumber(value);
+      return phoneRules[phoneCountry.value].pattern.test(digits) && !isFakeNumber(digits);
+    };
+
+    const phoneMessage = () => {
+      if (!phoneCountry.value) return 'Escribe el número con su código de país, por ejemplo +44 7911 123456.';
+      const rule = phoneRules[phoneCountry.value];
+      return rule.message || `Ingresa un número válido para +${phoneCountry.value}, por ejemplo ${rule.example}.`;
+    };
+
+    const updateCounter = () => {
+      messageCounter.textContent = `${messageInput.value.length} / 1000`;
+    };
+    messageInput.addEventListener('input', updateCounter);
+
+    const updatePhoneHint = () => {
+      phoneInput.placeholder = phoneCountry.value ? phoneRules[phoneCountry.value].example : '+44 7911 123456';
+    };
+    phoneCountry.addEventListener('change', () => {
+      updatePhoneHint();
+      if (phoneInput.value) validateField(phoneInput);
+    });
+
     const validationMessages = {
-      nombre: 'Ingresa tu nombre completo.',
+      nombre: 'Ingresa tu nombre y apellido, solo letras.',
       email: 'Ingresa un correo electrónico válido.',
-      telefono: 'Ingresa un teléfono válido (entre 8 y 13 dígitos).',
-      asunto: 'Ingresa el asunto de tu mensaje.',
-      mensaje: 'Cuéntanos brevemente en qué podemos ayudarte (mínimo 10 caracteres).',
+      asunto: 'El asunto debe tener entre 5 y 100 caracteres.',
+      mensaje: 'Cuéntanos en qué podemos ayudarte (entre 10 y 1000 caracteres).',
       privacidad: 'Debe aceptar las políticas de privacidad para continuar.'
     };
 
     const validators = {
-      nombre: (value) => value.trim().length >= 3,
-      email: (value) => /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(value.trim()),
-      telefono: (value) => /^\+?\d{8,13}$/.test(value.replace(/[\s().-]/g, '')),
-      asunto: (value) => value.trim().length >= 3,
-      mensaje: (value) => value.trim().length >= 10,
+      nombre: (value) => value.trim().length <= 80 && /^[\p{L}\p{M}'’.-]{2,}(\s+[\p{L}\p{M}'’.-]+)*\s+[\p{L}\p{M}'’.-]{2,}$/u.test(value.trim()),
+      email: (value) => value.trim().length <= 120 && !value.includes('..') && /^[^\s@,;.][^\s@,;]*@([a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$/.test(value.trim()),
+      telefono: isValidPhone,
+      asunto: (value) => value.trim().length >= 5 && value.trim().length <= 100,
+      mensaje: (value) => value.trim().length >= 10 && value.length <= 1000,
       privacidad: () => document.querySelector('#contact-form input[name="privacidad"]')?.checked ?? false
     };
 
@@ -529,7 +587,7 @@
       field.setAttribute('aria-invalid', String(!isValid));
 
       if (errorElement) {
-        errorElement.textContent = isValid ? '' : validationMessages[field.name];
+        errorElement.textContent = isValid ? '' : (field.name === 'telefono' ? phoneMessage() : validationMessages[field.name]);
       }
 
       return isValid;
@@ -595,12 +653,20 @@
       if (submitButton) submitButton.disabled = true;
       if (status) status.textContent = 'Enviando…';
 
-      /* Envío a Netlify Forms (el formulario se detecta por data-netlify). */
+      /* Envío a Netlify Forms (el formulario se detecta por data-netlify).
+         El teléfono se envía con su código de país. */
+      const formBody = () => {
+        const params = new URLSearchParams(new FormData(contactForm));
+        params.set('telefono', phoneCountry.value
+          ? `+${phoneCountry.value} ${nationalNumber(phoneInput.value)}`
+          : `+${phoneInput.value.replace(/\D/g, '')}`);
+        return params.toString();
+      };
       try {
         const response = await fetch('/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(new FormData(contactForm)).toString()
+          body: formBody()
         });
 
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -620,6 +686,8 @@
       }
 
       contactForm.reset();
+      updatePhoneHint();
+      updateCounter();
       window.grecaptcha?.reset?.();
 
       fields.forEach((field) => {

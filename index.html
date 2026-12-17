@@ -669,31 +669,47 @@
             <div class="form__grid">
               <div class="form__field">
                 <label class="form__label" for="nombre">Nombre Completo <span class="form__required" aria-hidden="true">*</span></label>
-                <input class="form__input" type="text" id="nombre" name="nombre" autocomplete="name" required aria-describedby="nombre-error">
+                <input class="form__input" type="text" id="nombre" name="nombre" autocomplete="name" maxlength="80" placeholder="Nombre y apellido" required aria-describedby="nombre-error">
                 <p class="form__error" id="nombre-error" aria-live="polite"></p>
               </div>
 
               <div class="form__field">
                 <label class="form__label" for="email">Correo Electrónico <span class="form__required" aria-hidden="true">*</span></label>
-                <input class="form__input" type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
+                <input class="form__input" type="email" id="email" name="email" autocomplete="email" maxlength="120" placeholder="nombre@correo.cl" inputmode="email" required aria-describedby="email-error">
                 <p class="form__error" id="email-error" aria-live="polite"></p>
               </div>
 
               <div class="form__field">
                 <label class="form__label" for="telefono">Teléfono <span class="form__required" aria-hidden="true">*</span></label>
-                <input class="form__input" type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" required aria-describedby="telefono-error">
+                <div class="form__phone">
+                  <select class="form__select" id="telefono-pais" aria-label="Código de país">
+                    <option value="56" selected>🇨🇱 +56</option>
+                    <option value="54">🇦🇷 +54</option>
+                    <option value="591">🇧🇴 +591</option>
+                    <option value="55">🇧🇷 +55</option>
+                    <option value="57">🇨🇴 +57</option>
+                    <option value="593">🇪🇨 +593</option>
+                    <option value="34">🇪🇸 +34</option>
+                    <option value="1">🇺🇸 +1</option>
+                    <option value="52">🇲🇽 +52</option>
+                    <option value="51">🇵🇪 +51</option>
+                    <option value="">Otro</option>
+                  </select>
+                  <input class="form__input" type="tel" id="telefono" name="telefono" autocomplete="tel-national" inputmode="tel" maxlength="20" placeholder="9 1234 5678" required aria-describedby="telefono-error">
+                </div>
                 <p class="form__error" id="telefono-error" aria-live="polite"></p>
               </div>
 
               <div class="form__field">
                 <label class="form__label" for="asunto">Asunto <span class="form__required" aria-hidden="true">*</span></label>
-                <input class="form__input" type="text" id="asunto" name="asunto" required aria-describedby="asunto-error">
+                <input class="form__input" type="text" id="asunto" name="asunto" maxlength="100" required aria-describedby="asunto-error">
                 <p class="form__error" id="asunto-error" aria-live="polite"></p>
               </div>
 
               <div class="form__field form__field--full">
                 <label class="form__label" for="mensaje">Mensaje <span class="form__required" aria-hidden="true">*</span></label>
-                <textarea class="form__textarea" id="mensaje" name="mensaje" rows="5" required aria-describedby="mensaje-error"></textarea>
+                <textarea class="form__textarea" id="mensaje" name="mensaje" rows="5" maxlength="1000" required aria-describedby="mensaje-error"></textarea>
+                <p class="form__counter" id="mensaje-contador" aria-hidden="true">0 / 1000</p>
                 <p class="form__error" id="mensaje-error" aria-live="polite"></p>
               </div>
 
