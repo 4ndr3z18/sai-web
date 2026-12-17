@@ -560,6 +560,22 @@
       if (phoneInput.value) validateField(phoneInput);
     });
 
+    /* Si escriben o pegan el código en la casilla, pasa al selector y se quita de la casilla. */
+    phoneInput.addEventListener('input', () => {
+      const match = phoneInput.value.match(/^\s*\+\s*(591|593|34|51|52|54|55|56|57|1)\s*/);
+      if (!match || !phoneCountry.value) return;
+      phoneCountry.value = match[1];
+      phoneInput.value = phoneInput.value.slice(match[0].length);
+      updatePhoneHint();
+    });
+    phoneInput.addEventListener('blur', () => {
+      /* Un código que no está en la lista corresponde a "Otro". */
+      if (/^\s*\+\s*\d{4,}/.test(phoneInput.value)) {
+        phoneCountry.value = '';
+        updatePhoneHint();
+      }
+    });
+
     const validationMessages = {
       nombre: 'Ingresa tu nombre y apellido, solo letras.',
       email: 'Ingresa un correo electrónico válido.',
